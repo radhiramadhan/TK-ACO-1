@@ -8,7 +8,7 @@ Video demo dan penjelasan: https://youtu.be/aEQxRuWEZ40
 ===========================================
 
 Buatlah folder untuk PDFTools dan pastikan folder tersebut memiliki:
-- file PDF_CODE.py
+- file pdf_tools.py
 - file requirements.txt
 - PDF file(s) yang ingin diubah
 
@@ -30,7 +30,7 @@ python -m pip install -r requirements.txt
 
 CARA PAKAI:
 
-python PDF_CODE.py
+python pdf_tools.py
 
 Pilih fitur dengan angka (input angka 1-5) dan ikuti pertanyaan selanjutnya.
 

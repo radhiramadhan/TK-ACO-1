@@ -9,7 +9,12 @@ Video demo dan penjelasan: https://youtu.be/aEQxRuWEZ40
 
 Buatlah folder untuk PDFTools dan pastikan folder tersebut memiliki:
 - file PDF_CODE.py
+- file requirements.txt
 - PDF file(s) yang ingin diubah
+
+Atau dapat dilakukan dengan clone repositori ini:
+git clone https://github.com/radhiramadhan/TK-ACO-1.git 
+cd TK-ACO-1
 
 INSTALASI:
 
@@ -26,6 +31,8 @@ python -m pip install -r requirements.txt
 CARA PAKAI:
 
 python PDF_CODE.py
+
+Pilih fitur dengan angka (input angka 1-5) dan ikuti pertanyaan selanjutnya.
 
 ===========================================
 

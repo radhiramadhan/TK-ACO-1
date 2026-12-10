@@ -621,7 +621,7 @@ def interactive_menu():
         try:
             actions[choice][1]()
         except (FileNotFoundError, FileExistsError, PermissionError,
-                ValueError, PdfReadError) as e:
+                ValueError, PdfReadError, DependencyError) as e:
             print(f"\nError: {e}")
 
 
@@ -745,4 +745,10 @@ if __name__ == "__main__":
         sys.exit(1)
     except PdfReadError as e:
         print(f"\nError: File PDF rusak atau tidak bisa dibaca ({e})")
+        sys.exit(1)
+    except DependencyError:
+        print(
+            "\nError: library cryptography belum terpasang. "
+            "Jalankan: python -m pip install 'pypdf[crypto]'"
+        )
         sys.exit(1)

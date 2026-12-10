@@ -9,13 +9,13 @@ Fitur:
     unlock     -> membuka kunci PDF (password harus diketahui)
 
 Cara pakai singkat:
-    python pdf_tools.py                                   -> menu interaktif
-    python pdf_tools.py merge a.pdf b.pdf -o hasil.pdf
-    python pdf_tools.py split laporan.pdf -o folder_hasil
-    python pdf_tools.py watermark laporan.pdf -t "RAHASIA" -o hasil.pdf
-    python pdf_tools.py lock laporan.pdf -p rahasia123 -o terkunci.pdf
-    python pdf_tools.py unlock terkunci.pdf -o terbuka.pdf
-    python pdf_tools.py <perintah> --help                 -> bantuan tiap perintah
+    python PDF_CODE.py                                   -> menu interaktif
+    python PDF_CODE.py merge a.pdf b.pdf -o hasil.pdf
+    python PDF_CODE.py split laporan.pdf -o folder_hasil
+    python PDF_CODE.py watermark laporan.pdf -t "RAHASIA" -o hasil.pdf
+    python PDF_CODE.py lock laporan.pdf -p rahasia123 -o terkunci.pdf
+    python PDF_CODE.py unlock terkunci.pdf -o terbuka.pdf
+    python PDF_CODE.py <perintah> --help                 -> bantuan tiap perintah
 """
 
 import argparse
@@ -633,7 +633,7 @@ def build_parser():
     parser = argparse.ArgumentParser(
         description="Alat PDF di terminal: merge, split, watermark, lock, unlock.",
         epilog="Jalankan tanpa argumen untuk menu interaktif. "
-               "Bantuan tiap perintah: python pdf_tools.py <perintah> --help",
+               "Bantuan tiap perintah: python PDF_CODE.py <perintah> --help",
     )
     sub = parser.add_subparsers(dest="command", required=True, metavar="perintah")
 

@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
+merged.pdf
+watermarked.pdf
+locked.pdf
+unlocked.pdf
+*_split/

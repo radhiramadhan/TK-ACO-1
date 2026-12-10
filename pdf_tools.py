@@ -486,10 +486,11 @@ def explain_missing(path):
         print("    Tidak ada file PDF sama sekali di folder itu.")
 
 
-def ask(prompt, default=None):
+def ask(prompt, default=None, is_path=True):
     """input() yang merapikan path/teks dan memakai nilai default jika kosong."""
     suffix = f" (default: {default})" if default else ""
-    value = clean_path(input(f"{prompt}{suffix}: "))
+    raw = input(f"{prompt}{suffix}: ")
+    value = clean_path(raw) if is_path else raw.strip()
     return value or default
 
 
@@ -562,7 +563,7 @@ def menu_watermark():
     if jenis == "2":
         stamp = ask_existing_file("File PDF watermark (logo/desain)")
     else:
-        text = ask("Teks watermark", "RAHASIA")
+        text = ask("Teks watermark", "RAHASIA", is_path=False)
 
     opacity = float(ask("Transparansi 0.1-1.0", "0.3"))
     output = ensure_pdf_extension(ask("Nama file hasil", "watermarked.pdf"))
@@ -746,6 +747,8 @@ if __name__ == "__main__":
         print(f"\nError: File PDF rusak atau tidak bisa dibaca ({e})")
         sys.exit(1)
     except DependencyError:
-        print('\nError: library cryptography belum terpasang. '
-              'Jalankan: python -m pip install "pypdf[crypto]"')
-    sys.exit(1)
+        print(
+            "\nError: library cryptography belum terpasang. "
+            "Jalankan: python -m pip install 'pypdf[crypto]'"
+        )
+        sys.exit(1)
